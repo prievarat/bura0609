@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osztály Sorsoló</title>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: grid;
+            place-items: center;
+            min-height: 90vh;
+            background-color: #f4f7f6;
+            color: #333;
+            text-align: center;
+        }
+        .container {
+            background: #ffffff;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 450px;
+        }
+        h1 {
+            color: #0056b3;
+            margin-top: 0;
+        }
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            box-sizing: border-box; /* Ez biztosítja, hogy a padding ne növelje meg a szélességet */
+            padding: 10px;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button:disabled {
+            background-color: #c0c0c0;
+            cursor: not-allowed;
+        }
+        #result {
+            margin-top: 2rem;
+            font-size: 1.75rem;
+            font-weight: bold;
+            color: #d9534f;
+            min-height: 2.5rem; /* Helyet tart az eredménynek */
+            transition: transform 0.3s ease;
+        }
+        #result.winner-animate {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Diák Sorsoló</h1>
+        <p>Írd be a neveket, mindegyiket új sorba:</p>
+        
+        <textarea id="nameList" placeholder="Példa Béla
+Minta Mari
+Teszt Elek
+..."></textarea>
+        
+        <button id="drawButton" onclick="pickStudent()">Sorsolás!</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function pickStudent() {
+            const nameListText = document.getElementById('nameList').value;
+            const resultElement = document.getElementById('result');
+            const drawButton = document.getElementById('drawButton');
+
+            // 1. Nevek szétválasztása tömbbé (soronként)
+            //    és az üres sorok, valamint a felesleges szóközök kiszűrése
+            const names = nameListText.split('\n')
+                                    .map(name => name.trim())
+                                    .filter(name => name.length > 0);
+
+            // 2. Ellenőrzés, hogy van-e név a listán
+            if (names.length === 0) {
+                resultElement.textContent = 'Kérlek, adj meg neveket!';
+                resultElement.classList.remove('winner-animate');
+                return;
+            }
+
+            // 3. Gomb letiltása és "gondolkodás" szimulálása
+            drawButton.disabled = true;
+            resultElement.textContent = 'Sorsolás...';
+            resultElement.classList.remove('winner-animate');
+
+            // 4. Kis késleltetés a jobb felhasználói élményért
+            setTimeout(() => {
+                // 5. Véletlenszerű index generálása
+                const randomIndex = Math.floor(Math.random() * names.length);
+                
+                // 6. A nyertes nevének kiválasztása
+                const winner = names[randomIndex];
+                
+                // 7. Eredmény megjelenítése és animáció
+                resultElement.textContent = `A nyertes: ${winner}`;
+                resultElement.classList.add('winner-animate');
+                
+                // 8. Gomb visszakapcsolása
+                drawButton.disabled = false;
+            }, 750); // 750ms késleltetés
+        }
+    </script>
+
+</body>
+</html>
